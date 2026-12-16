@@ -99,7 +99,7 @@ Feed Anda hanya akan berfungsi secara lokal dan tidak secara online.</value>
   </data>
   <data name="DigestKeep" xml:space="preserve">
     <value>Pertahankan
-Penerapannya seharusnya tetap sama</value>
+Implementasinya seharusnya tetap sama</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestMismatch" xml:space="preserve">

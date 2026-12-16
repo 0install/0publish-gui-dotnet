@@ -67,7 +67,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ArchiveBreakoutPath" xml:space="preserve">
-    <value>此路径指向归档文件之外的位置。</value>
+    <value>此路径指向归档文件夹之外的位置。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskForPassphrase" xml:space="preserve">
@@ -79,7 +79,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskSkipCapture" xml:space="preserve">
-    <value>您确定要跳过捕获操作吗？
+    <value>您确定要跳过捕获吗？
 有关该应用程序与桌面集成的信息（例如文件关联）将不会添加到信息流中。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -112,7 +112,7 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
   </data>
   <data name="DigestReplace" xml:space="preserve">
     <value>替换
-我特意更改了该实现</value>
+我特意更改了该功能的实现方式</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiscardChanges" xml:space="preserve">
@@ -182,7 +182,7 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
     <comment>Automatically translated.</comment>
   </data>
   <data name="PngFiles" xml:space="preserve">
-    <value>PNG 图像文件</value>
+    <value>PNG图像文件</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="RequiredBytes" xml:space="preserve">
@@ -194,7 +194,7 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
-    <value>仍要保存吗？</value>
+    <value>还是要保存？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveChanges" xml:space="preserve">
@@ -203,7 +203,7 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
-    <value>您要保存更改吗？</value>
+    <value>您要保存这些更改吗？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SignedFeeds" xml:space="preserve">
