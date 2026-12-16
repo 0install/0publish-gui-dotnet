@@ -85,7 +85,7 @@ Informatie over de desktopintegratie van de applicatie (bijv. bestandsassociatie
   </data>
   <data name="AskSkipIcon" xml:space="preserve">
     <value>Weet u zeker dat u wilt doorgaan zonder pictogrammen toe te voegen?
-Zero Install kan dan alleen een algemeen plaatshouderpictogram weergeven in de catalogus en voor alle snelkoppelingen voor desktopintegratie.</value>
+Zero Install kan dan alleen een generiek tijdelijk pictogram weergeven in de catalogus en voor alle snelkoppelingen voor desktopintegratie.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskSkipSecurity" xml:space="preserve">

@@ -169,7 +169,7 @@ Zero Installでは、カタログ内およびデスクトップ統合用のシ�
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoEntryPointsFound" xml:space="preserve">
-    <value>エントリポイント（EXE、JAR、Pythonスクリプトなど）は見つかりませんでした。正しいアーカイブと解凍先ディレクトリを選択しているかご確認ください。</value>
+    <value>エントリポイント（EXE、JAR、Pythonスクリプトなど）は見つかりませんでした。正しいアーカイブと抽出先ディレクトリを選択しているかご確認ください。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSingleExecutable" xml:space="preserve">

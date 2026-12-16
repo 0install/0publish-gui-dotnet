@@ -90,7 +90,7 @@ Zero Install będzie mógł wyświetlać jedynie ogólną ikonę zastępczą w k
   </data>
   <data name="AskSkipSecurity" xml:space="preserve">
     <value>Czy na pewno chcesz kontynuować bez dokończenia tych ustawień?
-Twój kanał będzie działał tylko lokalnie, a nie w trybie online.</value>
+Twój kanał będzie działał tylko lokalnie, a nie w Internecie.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Description" xml:space="preserve">
@@ -103,7 +103,7 @@ Implementacja miała pozostać bez zmian</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestMismatch" xml:space="preserve">
-    <value>Zmienił się skrót manifestu. Czy chcesz zastąpić istniejący?</value>
+    <value>Zmienił się skrót manifestu. Czy chcesz zastąpić dotychczasowy?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
@@ -207,7 +207,7 @@ Zapisz zmiany</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SignedFeeds" xml:space="preserve">
-    <value>Pliki pomyślnie podpisane.</value>
+    <value>Pliki zostały pomyślnie podpisane.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SigningFeeds" xml:space="preserve">

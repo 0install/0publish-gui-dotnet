@@ -235,7 +235,7 @@ Guardar cambios</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="YesInstallerExe" xml:space="preserve">
-    <value>Sí, archivo EXE de instalación</value>
+    <value>Sí, instalador EXE</value>
     <comment>Automatically translated.</comment>
   </data>
 </root>
