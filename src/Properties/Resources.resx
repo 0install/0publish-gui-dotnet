@@ -189,6 +189,9 @@ Discard unsaved changes</value>
   <data name="InstallerNeedAltSource" xml:space="preserve">
     <value>You need to provide an alternative download source for the application, e.g. a ZIP archive. We will still use the desktop integration information captured from the installer!</value>
   </data>
+  <data name="InvalidInput" xml:space="preserve">
+    <value>Some input is invalid. Please correct it before saving.</value>
+  </data>
   <data name="ManifestDigestChanged" xml:space="preserve">
     <value>Manifest digest may have changed.</value>
   </data>
