@@ -34,15 +34,17 @@ public partial class IconEditor : IconEditorShim
         try
         {
             var icon = await Task.Run(() => GetImageFromUrl(textBoxHref.Uri));
+            if (IsDisposed) return; // A different node was selected during the download
+
             if (icon.RawFormat.Equals(ImageFormat.Png))
             {
-                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) comboBoxMimeType.Text = Icon.MimeTypePng;
+                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) SetMimeType(Icon.MimeTypePng);
                 else if (comboBoxMimeType.Text != Icon.MimeTypePng) ShowStatusMessage(Color.Red, string.Format(Resources.WrongMimeType, Icon.MimeTypePng));
                 else ShowStatusMessage(Color.Green, "OK");
             }
             else if (icon.RawFormat.Equals(ImageFormat.Icon))
             {
-                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) comboBoxMimeType.Text = Icon.MimeTypeIco;
+                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) SetMimeType(Icon.MimeTypeIco);
                 else if (comboBoxMimeType.Text != Icon.MimeTypeIco) ShowStatusMessage(Color.Red, string.Format(Resources.WrongMimeType, Icon.MimeTypeIco));
                 else ShowStatusMessage(Color.Green, "OK");
             }
@@ -54,6 +56,12 @@ public partial class IconEditor : IconEditorShim
         {
             ShowStatusMessage(Color.Red, ex.Message);
         }
+    }
+
+    private void SetMimeType(string value)
+    {
+        SetValue(PropertyPointer.For(() => Target!.MimeType), value);
+        comboBoxMimeType.Text = value;
     }
 
     /// <summary>
