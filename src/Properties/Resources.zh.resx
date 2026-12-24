@@ -97,27 +97,12 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
     <value>描述</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>保留
-该实现原本应保持不变</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>清单摘要已发生变化。您是否要替换现有的清单摘要？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>此实现中的所有其他检索方法也必须与新的摘要匹配！</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>替换
-我特意更改了该功能的实现方式</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>放弃
-放弃未保存的更改</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ Zero Install 只能在目录中以及任何桌面集成快捷方式上显示一�
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>还是要保存？</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>保存
-保存更改</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

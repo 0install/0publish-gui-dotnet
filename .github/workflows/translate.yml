@@ -33,7 +33,6 @@ jobs:
           localization-filter: cs;el;es;fr;id;it;ja;ko;nl;pl;pt-PT;ro;ru;zh
           glossary-name: Zero Install
           context: User interface for editor with menus and buttons.
-          excludes-regex: .*ImageResources.*
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8

@@ -97,27 +97,12 @@ Feed Anda hanya akan berfungsi secara lokal dan tidak secara online.</value>
     <value>Deskripsi</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Pertahankan
-Implementasinya seharusnya tetap sama</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Ringkasan manifest telah berubah. Apakah Anda ingin mengganti yang sudah ada?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Semua metode pengambilan data lainnya untuk implementasi ini juga harus sesuai dengan ringkasan baru tersebut!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Ganti
-Saya mengubah implementasi dengan sengaja</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Batal
-Batalkan perubahan yang belum disimpan</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -196,11 +181,6 @@ hanya terdiri dari satu berkas EXE</value>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Tetap simpan?</value>
     <comment>Manually overriden.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Simpan
-Simpan perubahan</value>
-    <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Apakah Anda ingin menyimpan perubahan?</value>

@@ -147,23 +147,11 @@ Your feed will only work locally and not online.</value>
   <data name="Description" xml:space="preserve">
     <value>Description</value>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Keep
-The implementation was supposed to stay the same</value>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>The manifest digest has changed. Do you wish to replace the existing one?</value>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>All other retrieval methods for this implementation must match the new digest as well!</value>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Replace
-I changed the implementation on purpose</value>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Discard
-Discard unsaved changes</value>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
     <value>Downloading image for preview...</value>
@@ -225,10 +213,6 @@ consists only of one EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Save anyway?</value>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Save
-Save changes</value>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Do you want to save the changes?</value>

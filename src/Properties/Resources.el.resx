@@ -97,27 +97,12 @@
     <value>Description</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Διατήρηση
-Η εφαρμογή υποτίθεται ότι θα παραμείνει η ίδια</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Το digest του manifest άλλαξε. Θέλετε να αντικαταστήσετε το υπάρχον;</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Όλες οι άλλες μέθοδοι ανάκτησης για αυτή την υλοποίηση πρέπει να ταιριάζουν με το νέο digest!</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Αντικατάσταση
-Άλλαξα την υλοποίηση επίτηδες</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Απόρριψη
-Απόρριψη των μη αποθηκευμένων αλλαγων</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@
   <data name="SaveAnyway" xml:space="preserve">
     <value>Να αποθηκευτεί ούτως ή άλλως;</value>
     <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Αποθήκευση
-Αποθήκευση αλλαγών</value>
-    <comment>Manually overriden.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Θέλετε να αποθηκεύσετε τις αλλαγές;</value>

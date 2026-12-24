@@ -1,39 +1,37 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
 using NanoByte.Common.Net;
+using ZeroInstall.Publish.EtoForms.Controls;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private void pageDownload_ToggleControls(object sender, EventArgs e)
-    {
-        groupLocalCopy.Enabled = checkLocalCopy.Checked;
+    private readonly WizardPage _pageDownload = new() {Title = "Download", AllowNext = false};
+    private readonly DownloadSourceControl _downloadSource = new();
 
-        pageDownload.AllowNext =
-            (textBoxDownloadUrl.Text.Length > 0) && textBoxDownloadUrl.IsValid &&
-            (!checkLocalCopy.Checked || textBoxLocalPath.Text.Length > 0);
+    private void SetupDownload()
+    {
+        _pageDownload.Content = VerticalStack(12,
+            PageLabel("Where can the current version of the application be downloaded? (.zip, .tar.gz, .msi, .exe, .jar, ...)"),
+            _downloadSource);
+        _downloadSource.Changed += () => _pageDownload.AllowNext = _downloadSource.IsComplete;
+        _pageDownload.Commit += OnDownloadCommit;
     }
 
-    private void buttonSelectLocalPath_Click(object sender, EventArgs e)
+    private void OnDownloadCommit(object? sender, CancelEventArgs e)
     {
-        using var openFileDialog = new OpenFileDialog {FileName = textBoxLocalPath.Text};
-        if (openFileDialog.ShowDialog(this) == DialogResult.OK)
-            textBoxLocalPath.Text = openFileDialog.FileName;
-    }
-
-    private void pageDownload_Commit(object sender, WizardPageConfirmEventArgs e)
-    {
-        string fileName = checkLocalCopy.Checked ? textBoxLocalPath.Text : textBoxDownloadUrl.Text;
-        outputBoxDownloadUrl.Text = textBoxDownloadUrl.Text;
+        string fileName = _downloadSource.LocalPath ?? _downloadSource.Url.OriginalString;
+        _outputBoxDownloadUrl.Text = _downloadSource.Url.OriginalString;
 
         try
         {
-            if (fileName.EndsWithIgnoreCase(@".exe"))
+            if (fileName.EndsWithIgnoreCase(".exe"))
             {
-                switch (Msg.YesNoCancel(this, Resources.AskInstallerEXE, MsgSeverity.Info, Resources.YesInstallerExe, Resources.NoSingleExecutable))
+                string question = string.Join(Environment.NewLine, Resources.AskInstallerEXE, "", Resources.YesInstallerExe, Resources.NoSingleExecutable);
+                switch (Msg.YesNoCancel(this, question, MsgSeverity.Info))
                 {
                     case DialogResult.Yes:
                         OnInstaller();
@@ -41,12 +39,12 @@ partial class NewFeedWizard
                     case DialogResult.No:
                         OnSingleFile();
                         break;
-                    case DialogResult.Cancel:
+                    default:
                         e.Cancel = true;
                         break;
                 }
             }
-            else if (fileName.EndsWithIgnoreCase(@".jar"))
+            else if (fileName.EndsWithIgnoreCase(".jar"))
                 OnSingleFile();
             else
             {
@@ -87,39 +85,37 @@ partial class NewFeedWizard
         Retrieve(
             new SingleFile
             {
-                Href = textBoxDownloadUrl.Uri,
-                Destination = checkLocalCopy.Checked ? Paths.FileName(textBoxLocalPath.Text) : textBoxDownloadUrl.Uri.GetLocalFileName()
+                Href = _downloadSource.Url,
+                Destination = _downloadSource.LocalPath is {} localPath ? Paths.FileName(localPath) : _downloadSource.Url.GetLocalFileName()
             },
-            localPath: checkLocalCopy.Checked ? textBoxLocalPath.Text : null);
+            _downloadSource.LocalPath);
 
         _feedBuilder.ImplementationDirectory = _feedBuilder.TemporaryDirectory!;
-        using (var handler = new DialogTaskHandler(this))
+        using (var handler = new EtoDialogTaskHandler(this))
         {
             _feedBuilder.DetectCandidates(handler);
             _feedBuilder.GenerateDigest(handler);
         }
         if (_feedBuilder.MainCandidate == null) throw new NotSupportedException(Resources.NoEntryPointsFound);
-        else pageDownload.NextPage = pageDetails;
+        else _pageDownload.NextPage = _pageDetails;
     }
 
     private void OnArchive()
     {
-        Retrieve(
-            new Archive {Href = textBoxDownloadUrl.Uri},
-            checkLocalCopy.Checked ? textBoxLocalPath.Text : null);
-        pageDownload.NextPage = pageArchiveExtract;
+        Retrieve(new Archive {Href = _downloadSource.Url}, _downloadSource.LocalPath);
+        _pageDownload.NextPage = _pageArchiveExtract;
     }
 
     private void OnInstaller()
     {
-        if (checkLocalCopy.Checked)
-            _installerCapture.SetLocal(textBoxDownloadUrl.Uri!, textBoxLocalPath.Text);
+        if (_downloadSource.LocalPath is {} localPath)
+            _installerCapture.SetLocal(_downloadSource.Url, localPath);
         else
         {
-            using var handler = new DialogTaskHandler(this);
-            _installerCapture.Download(textBoxDownloadUrl.Uri!, handler);
+            using var handler = new EtoDialogTaskHandler(this);
+            _installerCapture.Download(_downloadSource.Url, handler);
         }
 
-        pageDownload.NextPage = pageIstallerCaptureStart;
+        _pageDownload.NextPage = _pageInstallerCaptureStart;
     }
 }

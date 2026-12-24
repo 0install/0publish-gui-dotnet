@@ -17,7 +17,6 @@
     <ApplicationIcon>..\icon.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <OutputPath>..\artifacts\$(Configuration)\</OutputPath>
-    <UseWindowsForms>True</UseWindowsForms>
 
     <!-- Metadata -->
     <Description>GUI editor for Zero Install feeds.</Description>
@@ -36,18 +35,24 @@
     <Using Include="System.Diagnostics.CodeAnalysis" />
     <Using Include="System.Net" />
     <Using Include="NanoByte.Common" />
-    <Using Include="NanoByte.Common.Controls" />
+    <Using Include="NanoByte.Common.EtoControls" />
+    <Using Include="NanoByte.Common.EtoControls.ControlFactory" Static="True" />
     <Using Include="NanoByte.Common.Storage" />
     <Using Include="NanoByte.Common.Tasks" />
-    <Using Include="NanoByte.StructureEditor.WinForms" />
+    <Using Include="NanoByte.StructureEditor.EtoForms" />
+    <Using Include="Eto.Drawing" />
+    <Using Include="Eto.Forms" />
     <Using Include="ZeroInstall.Model" />
-    <Using Include="ZeroInstall.Publish.WinForms.Properties" />
+    <Using Include="ZeroInstall.Model.Command" Alias="Command" />
+    <Using Include="ZeroInstall.Model.Icon" Alias="Icon" />
+    <Using Include="ZeroInstall.Publish.EtoForms.Properties" />
   </ItemGroup>
 
   <!-- Dependencies -->
   <ItemGroup>
-    <PackageReference Include="AeroWizard" Version="2.3.1" />
-    <PackageReference Include="NanoByte.StructureEditor.WinForms" Version="4.3.0" />
+    <PackageReference Include="NanoByte.Common.EtoForms.WinForms" Version="3.8.3" />
+    <!-- TODO: Replace with the first released version that contains WinFormsTextEditor -->
+    <PackageReference Include="NanoByte.StructureEditor.EtoForms.WinForms" Version="4.4.0-pre3" />
     <PackageReference Include="ZeroInstall.Publish" Version="2.30.2-rc-pre0061-3eeaeba" />
   </ItemGroup>
 
@@ -69,23 +74,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Properties\ImageResources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>ImageResources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <Compile Update="Properties\ImageResources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>ImageResources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <!-- .NET Core MSBuild does not support legacy ResGen -->
-  <PropertyGroup Condition="'$(MSBuildRuntimeType)'=='Core'">
-    <GenerateResourceUsePreserializedResources>True</GenerateResourceUsePreserializedResources>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(MSBuildRuntimeType)'=='Core'">
-    <PackageReference Include="System.Resources.Extensions" Version="4.6.0" />
+    <EmbeddedResource Include="Resources\*.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\icon.ico" LogicalName="icon.ico" />
   </ItemGroup>
 
 </Project>

@@ -5,10 +5,10 @@ using NanoByte.Common.Native;
 using NanoByte.Common.Net;
 using ZeroInstall.Store.Trust;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 /// <summary>
-/// Launches a WinForms-based editor for Zero Install feed XMLs.
+/// Launches an Eto.Forms-based editor for Zero Install feed XMLs.
 /// </summary>
 public static class Program
 {
@@ -22,13 +22,13 @@ public static class Program
         ServicePointManager.DefaultConnectionLimit = 16;
 
         WindowsUtils.SetCurrentProcessAppID("ZeroInstall.Publishing");
-        Application.EnableVisualStyles();
-        Application.SetCompatibleTextRenderingDefault(false);
-        ErrorReportForm.SetupMonitoring(new Uri("https://0install.de/error-report/"));
+        using var app = new Application(new Eto.WinForms.Platform().ApplyNanoByte());
+        TextEditorFactory.Default = () => new WinFormsTextEditor();
+        ErrorReportForm.SetupMonitoring(new Uri("https://0install.de/error-report/"), app);
 
         var openPgp = OpenPgp.Signing();
 
-        if (args.Length == 0) Application.Run(new WelcomeForm(openPgp));
+        if (args.Length == 0) app.Run(new WelcomeForm(openPgp));
         else
         {
             try
@@ -37,9 +37,9 @@ public static class Program
                 if (files.Count == 1)
                 {
                     string path = files.First().FullName;
-                    Application.Run(new MainForm(FeedEditing.Load(path), openPgp));
+                    app.Run(new MainForm(FeedEditing.Load(path), openPgp));
                 }
-                else MassSignForm.Show(files);
+                else app.Run(new MassSignForm(files, openPgp));
             }
             #region Error handling
             catch (Exception ex) when (ex is ArgumentException or IOException or InvalidDataException)

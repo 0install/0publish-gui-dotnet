@@ -97,11 +97,6 @@ Votre flux ne fonctionnera qu'en local et non en ligne.</value>
     <value>Description</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Conserver
-La mise en œuvre était censée rester inchangée</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Le condensé du manifeste a changé. Souhaitez-vous remplacer l'existant ?</value>
     <comment>Manually overriden.</comment>
@@ -109,16 +104,6 @@ La mise en œuvre était censée rester inchangée</value>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Toutes les autres méthodes de récupération pour cette implémentation doivent également correspondre au nouveau résumé !</value>
     <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Remplacer
-J'ai modifié l'implémentation volontairement</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Abandonner
-Abandonner les modifications non sauvegardées</value>
-    <comment>Manually overriden.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
     <value>Téléchargement d'un aperçu de l'image...</value>
@@ -196,11 +181,6 @@ se compose uniquement d'un fichier EXE</value>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Enregistrer quand même ?</value>
     <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Enregistrer
-Enregistrer les modifications</value>
-    <comment>Manually overriden.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Souhaitez-vous sauvegarder les changements apportés?</value>

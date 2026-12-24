@@ -97,27 +97,12 @@ Zero Install сможет отображать только общий знач�
     <value>Описание</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Сохранить
-Реализация должна была остаться прежней</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Дайджест манифеста изменился. Хотите заменить существующий?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Все остальные методы извлечения данных для данной реализации также должны соответствовать новому дайджесту!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Заменить
-Я специально изменил реализацию</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Отменить
-Отменить несохраненные изменения</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -196,11 +181,6 @@ Zero Install сможет отображать только общий знач�
   <data name="SaveAnyway" xml:space="preserve">
     <value>Сохранить в любом случае?</value>
     <comment>Manually overriden.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Сохранить
-Сохранить изменения</value>
-    <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Хотите сохранить изменения?</value>

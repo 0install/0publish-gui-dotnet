@@ -97,27 +97,12 @@ Uw feed werkt dan alleen lokaal en niet online.</value>
     <value>Beschrijving</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Behouden
-De implementatie moest hetzelfde blijven</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>De samenvatting van het manifest is gewijzigd. Wilt u de bestaande samenvatting vervangen?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Alle andere opvraagmethoden voor deze implementatie moeten ook overeenkomen met de nieuwe digest!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Vervangen
-Ik heb de implementatie bewust gewijzigd</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Annuleren
-Niet-opgeslagen wijzigingen annuleren</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ bestaat uit slechts één EXE-bestand</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Toch opslaan?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Opslaan
-Wijzigingen opslaan</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

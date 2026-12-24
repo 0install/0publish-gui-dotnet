@@ -3,66 +3,67 @@
 
 using ZeroInstall.Store.Trust;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 /// <summary>
 /// A dialog for signing multiple <see cref="Feed"/>s with a single <see cref="OpenPgpSecretKey"/>.
 /// </summary>
-public partial class MassSignForm : OKCancelDialog
+internal class MassSignForm : Dialog
 {
-    #region Variables
     private readonly IEnumerable<FileInfo> _files;
-    #endregion
+    private readonly DropDown _dropDownSecretKey = new();
+    private readonly PasswordBox _textPassword = new();
 
-    #region Constructor
     /// <summary>
     /// Creates a new mass signing dialog.
     /// </summary>
     /// <param name="files">The <see cref="Feed"/> files to be signed.</param>
-    private MassSignForm(IEnumerable<FileInfo> files)
+    /// <param name="openPgp">The OpenPGP-compatible system used to create signatures.</param>
+    public MassSignForm(IEnumerable<FileInfo> files, IOpenPgp openPgp)
     {
-        InitializeComponent();
+        _files = files ?? throw new ArgumentNullException(nameof(files));
 
-        _files = files;
-        foreach (var path in _files)
-            listBoxFiles.Items.Add(path);
+        Title = "Zero Install Feed Signing";
+        Icon = Images.AppIcon;
+        Resizable = true;
+        ShowInTaskbar = true;
+        Padding = 10;
+
+        _dropDownSecretKey.DataStore = openPgp.ListSecretKeys().Cast<object>().Prepend("").ToList();
+        _dropDownSecretKey.SelectedValueChanged += delegate { DefaultButton.Enabled = SelectedKey != null; };
+
+        Content = new TableLayout
+        {
+            Spacing = new(8, 6),
+            Rows =
+            {
+                new Label {Text = "The following files will be signed:"},
+                new TableRow(new ListBox {DataStore = _files.Cast<object>().ToList(), Size = new(100, 100)}) {ScaleHeight = true},
+                new TableLayout
+                {
+                    Spacing = new(8, 6),
+                    Rows =
+                    {
+                        new TableRow(FieldLabel("Secret &key:"), new TableCell(_dropDownSecretKey, scaleWidth: true)),
+                        new TableRow(FieldLabel("&Password:"), _textPassword)
+                    }
+                }
+            }
+        };
+
+        this.AddOKCancelButtons(onOK: delegate { Sign(); }, onCancel: delegate { Close(); });
+        DefaultButton.Enabled = false;
+        this.SetInitialClientSize(new(400, 280));
     }
 
-    private void MassSignDialog_Load(object sender, EventArgs e)
-    {
-        comboBoxSecretKey.Items.Add("");
-        foreach (var secretKey in OpenPgp.Signing().ListSecretKeys())
-            comboBoxSecretKey.Items.Add(secretKey);
-    }
-    #endregion
+    private OpenPgpSecretKey? SelectedKey => _dropDownSecretKey.SelectedValue as OpenPgpSecretKey;
 
-    #region Static access
-    /// <summary>
-    /// Displays a dialog allowing the user to sign a set of <see cref="Feed"/>s.
-    /// </summary>
-    /// <param name="files">The <see cref="Feed"/> files to be signed.</param>
-    public static void Show(IEnumerable<FileInfo> files)
-    {
-        #region Sanity checks
-        if (files == null) throw new ArgumentNullException(nameof(files));
-        #endregion
-
-        using var dialog = new MassSignForm(files);
-        dialog.ShowDialog();
-    }
-    #endregion
-
-    //--------------------//
-
-    #region Event handlers
-    private void comboBoxSecretKey_SelectedValueChanged(object sender, EventArgs e)
-        => buttonOK.Enabled = (comboBoxSecretKey.SelectedItem is OpenPgpSecretKey);
-
-    private void buttonOK_Click(object sender, EventArgs e)
+    private void Sign()
     {
         try
         {
-            SignFiles(comboBoxSecretKey.SelectedItem as OpenPgpSecretKey, textPassword.Text);
+            SignFiles(SelectedKey, _textPassword.Text);
+            Close();
         }
         #region Sanity checks
         catch (OperationCanceledException)
@@ -112,8 +113,7 @@ public partial class MassSignForm : OKCancelDialog
             }
             #endregion
         });
-        using (var handler = new DialogTaskHandler(this)) handler.RunTask(task);
+        using (var handler = new EtoDialogTaskHandler(this)) handler.RunTask(task);
         Msg.Inform(this, Resources.SignedFeeds, MsgSeverity.Info);
     }
-    #endregion
 }

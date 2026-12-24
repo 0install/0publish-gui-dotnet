@@ -4,7 +4,7 @@
 using NanoByte.Common.Net;
 using ZeroInstall.Publish.Capture;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 /// <summary>
 /// Holds state shared between Wizard pages when capturing an installer.

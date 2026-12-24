@@ -4,14 +4,13 @@
 using NanoByte.Common.Info;
 using ZeroInstall.Store.Trust;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 /// <summary>
 /// The welcome window for the Zero Install Publishing Tools.
 /// </summary>
-internal partial class WelcomeForm : Form
+internal class WelcomeForm : Form
 {
-    #region Dependencies
     private readonly IOpenPgp _openPgp;
 
     /// <summary>
@@ -20,27 +19,60 @@ internal partial class WelcomeForm : Form
     /// <param name="openPgp">The OpenPGP-compatible system used to create signatures.</param>
     public WelcomeForm(IOpenPgp openPgp)
     {
-        #region Sanity checks
-        if (openPgp == null) throw new ArgumentNullException(nameof(openPgp));
-        #endregion
+        _openPgp = openPgp ?? throw new ArgumentNullException(nameof(openPgp));
 
-        InitializeComponent();
+        Title = "0publish-gui";
+        Icon = Images.AppIcon;
+        Resizable = false;
+        Maximizable = false;
+        Padding = 15;
 
-        _openPgp = openPgp;
+        var font = SystemFonts.Default(12);
 
-        labelVersion.Text = @"v" + AppInfo.CurrentLibrary.Version;
+        Button BuildButton(string text, Image image, Action onClick)
+        {
+            var button = new Button {Text = text, Image = image, ImagePosition = ButtonImagePosition.Above, Font = font, Size = new(160, 52)};
+            button.Click += delegate { onClick(); };
+            return button;
+        }
+
+        Label BuildLabel(string text) => new() {Text = text, Font = font, Wrap = WrapMode.Word, Size = new(160, 85)};
+
+        Content = VerticalStack(10,
+            new Label
+            {
+                Text = "Zero Install uses \"feeds\", XML files on the internet, to describe applications and libraries and how to download them.",
+                Font = font,
+                Wrap = WrapMode.Word,
+                Size = new(500, 60)
+            },
+            new TableLayout
+            {
+                Spacing = new(10, 5),
+                Rows =
+                {
+                    new TableRow(
+                        BuildButton("&New Empty Feed", Images.New, () => SwitchToMain(new FeedEditing())),
+                        BuildButton("New &Feed (Wizard)", Images.NewWizard, NewWizard),
+                        BuildButton("&Open Feed", Images.Open, Open)),
+                    new TableRow(
+                        BuildLabel("Create a blank feed to be filled manually. For advanced users."),
+                        BuildLabel("Create a feed for an application step by step."),
+                        BuildLabel("Open an existing feed for modification."))
+                }
+            },
+            new Label {Text = "v" + AppInfo.CurrentLibrary.Version, TextAlignment = TextAlignment.Right});
+
+        LoadComplete += delegate { this.CenterOnScreen(); };
     }
-    #endregion
 
-    private void buttonNewEmpty_Click(object sender, EventArgs e) => SwitchToMain(new FeedEditing());
-
-    private void buttonNewWizard_Click(object sender, EventArgs e)
+    private void NewWizard()
     {
         var result = NewFeedWizard.Run(_openPgp, this);
         if (result != null) SwitchToMain(new FeedEditing(result));
     }
 
-    private void buttonOpen_Click(object sender, EventArgs e)
+    private void Open()
     {
         try
         {
@@ -52,11 +84,9 @@ internal partial class WelcomeForm : Form
 
     private void SwitchToMain(FeedEditing feedEditing)
     {
-        using (var form = new MainForm(feedEditing, _openPgp))
-        {
-            form.Shown += delegate { Hide(); };
-            form.ShowDialog();
-        }
+        var form = new MainForm(feedEditing, _openPgp);
+        Application.Instance.MainForm = form; // Keep the application running after this window is closed
+        form.Show();
         Close();
     }
 }

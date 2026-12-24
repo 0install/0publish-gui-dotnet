@@ -97,27 +97,12 @@ Zero Installでは、カタログ内およびデスクトップ統合用のシ�
     <value>説明</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>維持
-実装は変更しないことになっていた</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>マニフェストのダイジェストが変更されました。既存のものを置き換えますか？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>この実装におけるその他のすべての検索方法も、新しいダイジェストと一致している必要があります！</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>置換
-意図的に実装を変更しました</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>破棄
-保存されていない変更を破棄する</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ Zero Installでは、カタログ内およびデスクトップ統合用のシ�
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>それでも保存しますか？</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>保存
-変更を保存</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

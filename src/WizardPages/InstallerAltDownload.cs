@@ -1,36 +1,30 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
+using ZeroInstall.Publish.EtoForms.Controls;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private void pageInstallerAltDownload_ToggleControls(object sender, EventArgs e)
-    {
-        groupAltLocalCopy.Enabled = checkAltLocalCopy.Checked;
+    private readonly WizardPage _pageInstallerAltDownload = new() {Title = "Alternative download", AllowNext = false};
+    private readonly DownloadSourceControl _altDownloadSource = new();
 
-        pageInstallerAltDownload.AllowNext =
-            (textBoxAltDownloadUrl.Text.Length > 0) && textBoxAltDownloadUrl.IsValid &&
-            (!checkAltLocalCopy.Checked || textBoxAltLocalPath.Text.Length > 0);
+    private void SetupInstallerAltDownload()
+    {
+        _pageInstallerAltDownload.Content = VerticalStack(12,
+            PageLabel(Resources.InstallerExtractFailed + " " + Resources.InstallerNeedAltSource),
+            _altDownloadSource);
+        _altDownloadSource.Changed += () => _pageInstallerAltDownload.AllowNext = _altDownloadSource.IsComplete;
+        _pageInstallerAltDownload.Commit += OnInstallerAltDownloadCommit;
     }
 
-    private void buttonSelectAltLocalPath_Click(object sender, EventArgs e)
-    {
-        using var openFileDialog = new OpenFileDialog {FileName = textBoxAltLocalPath.Text};
-        if (openFileDialog.ShowDialog(this) == DialogResult.OK)
-            textBoxAltLocalPath.Text = openFileDialog.FileName;
-    }
-
-    private void pageInstallerAltDownload_Commit(object sender, WizardPageConfirmEventArgs e)
+    private void OnInstallerAltDownloadCommit(object? sender, CancelEventArgs e)
     {
         try
         {
-            Retrieve(
-                new Archive {Href = textBoxAltDownloadUrl.Uri!},
-                checkAltLocalCopy.Checked ? textBoxAltLocalPath.Text : null);
-            pageInstallerAltDownload.NextPage = pageArchiveExtract;
+            Retrieve(new Archive {Href = _altDownloadSource.Url}, _altDownloadSource.LocalPath);
         }
         #region Error handling
         catch (OperationCanceledException)

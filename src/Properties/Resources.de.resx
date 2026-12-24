@@ -97,27 +97,12 @@ Ihr Feed wird nur lokal und nicht online funktionieren.</value>
     <value>Beschreibung</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Behalten
-Die Implementierung sollte gleich bleiben</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Der Manifest Digest hat sich geändert. Möchten Sie den bestehenden ersetzen?</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Alle anderen Retrieval-Methoden für diese Implementierung müssen auch zum neuen Digest passen!</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Ersetzen
-Ich habe die Implementierung absichtlich verändert</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Verwerfen
-Ungespeicherte Änderungen verwerfen</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ besteht aus nur einer EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Trotzdem speichern?</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Speichern
-Änderungen speichern</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

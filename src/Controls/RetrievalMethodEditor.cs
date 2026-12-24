@@ -5,7 +5,7 @@ using NanoByte.Common.Undo;
 using NanoByte.StructureEditor;
 using ICommandExecutor = NanoByte.Common.Undo.ICommandExecutor;
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
 /// A common base for <see cref="RetrievalMethod"/> editors.
@@ -32,32 +32,24 @@ public abstract class RetrievalMethodEditor<T> : NodeEditorBase<T>, ITargetConta
     #endregion
 
     #region Constructor
-    private readonly Label _labelUpdateHint;
-    private readonly Button _buttonAddMissing;
+    private readonly TableLayout _fields = new() {Spacing = new(8, 6)};
+    private readonly Label _labelUpdateHint = new() {TextColor = Colors.Red, Wrap = WrapMode.Word, Visible = false};
+    private readonly Button _buttonAddMissing = new() {Text = Resources.AddMissing, Visible = false};
 
     protected RetrievalMethodEditor()
     {
-        Controls.Add(_labelUpdateHint = new Label
-        {
-            Location = new Point(0, 150),
-            AutoSize = true,
-            Anchor = AnchorStyles.Top | AnchorStyles.Left,
-            TabIndex = 1000,
-            ForeColor = Color.Red,
-            Visible = false
-        });
-        Controls.Add(_buttonAddMissing = new Button
-        {
-            Top = _labelUpdateHint.Bottom + 6,
-            Size = new Size(123, 23),
-            Anchor = AnchorStyles.Top | AnchorStyles.Left,
-            TabIndex = 1001,
-            Text = Resources.AddMissing,
-            UseVisualStyleBackColor = true,
-            Visible = false
-        });
-        _buttonAddMissing.Click += buttonAddMissing_Click;
+        _buttonAddMissing.Click += delegate { AddMissing(); };
+
+        Content = VerticalStack(6, _fields, _labelUpdateHint.ReflowOnResize(), HorizontalStack(0, _buttonAddMissing));
     }
+
+    /// <summary>
+    /// Adds an input control below the existing ones.
+    /// </summary>
+    /// <param name="label">The label to display next to the control.</param>
+    /// <param name="control">The control.</param>
+    protected void AddField(string label, Control control)
+        => _fields.Rows.Add(new TableRow(FieldLabel(label), new TableCell(control, scaleWidth: true)));
     #endregion
 
     //--------------------//
@@ -74,23 +66,23 @@ public abstract class RetrievalMethodEditor<T> : NodeEditorBase<T>, ITargetConta
     }
 
     /// <summary>
-    /// Displays a specific update hint if <see cref="_buttonAddMissing"/> is active.
+    /// Displays a specific update hint if <see cref="_buttonAddMissing"/> is shown.
     /// </summary>
     /// <param name="hint">The hint to display.</param>
     protected void ShowUpdateHint(string hint)
     {
-        if (!_buttonAddMissing.Visible) return;
+        if (TargetContainer == null) return;
 
-        _labelUpdateHint.Text = hint + @" " + Resources.PleaseClick;
+        _labelUpdateHint.Text = hint + " " + Resources.PleaseClick;
         _labelUpdateHint.Visible = true;
     }
 
-    private void buttonAddMissing_Click(object sender, EventArgs e)
+    private void AddMissing()
     {
         var commandCollector = new CommandCollector {Path = CommandExecutor?.Path}; // Represent all changes in a single undo step
         try
         {
-            using var handler = new DialogTaskHandler(this);
+            using var handler = new EtoDialogTaskHandler(this);
             CheckDigest(commandCollector, handler);
         }
         #region Error handling
@@ -150,8 +142,7 @@ public abstract class RetrievalMethodEditor<T> : NodeEditorBase<T>, ITargetConta
             bool warnOtherImplementations = (TargetContainer.RetrievalMethods.Count > 1);
             if (Msg.YesNo(this,
                     warnOtherImplementations ? Resources.DigestMismatch + Environment.NewLine + Resources.DigestOtherImplementations : Resources.DigestMismatch,
-                    warnOtherImplementations ? MsgSeverity.Warn : MsgSeverity.Info,
-                    Resources.DigestReplace, Resources.DigestKeep))
+                    warnOtherImplementations ? MsgSeverity.Warn : MsgSeverity.Info))
                 SetDigest();
         }
     }

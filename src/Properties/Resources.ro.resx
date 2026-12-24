@@ -97,11 +97,6 @@ Feed-ul dvs. va funcționa doar local, nu și online.</value>
     <value>Descriere</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Păstrare
-Implementarea trebuia să rămână neschimbată</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Rezumatul manifestului s-a modificat. Doriți să îl înlocuiți pe cel existent?</value>
     <comment>Automatically translated.</comment>
@@ -109,16 +104,6 @@ Implementarea trebuia să rămână neschimbată</value>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Toate celelalte metode de recuperare pentru această implementare trebuie să corespundă, de asemenea, noului rezumat!</value>
     <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Înlocuire
-Am modificat implementarea în mod intenționat</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Renunță
-Aruncați modificările nesalvate</value>
-    <comment>Manually overriden.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
     <value>Se descarcă imaginea pentru previzualizare...</value>
@@ -195,11 +180,6 @@ constă doar dintr-un singur fișier EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Doriți să salvați oricum?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Salvare
-Salvare modificări</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

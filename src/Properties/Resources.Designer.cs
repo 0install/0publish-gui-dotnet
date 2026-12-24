@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ZeroInstall.Publish.WinForms.Properties {
+namespace ZeroInstall.Publish.EtoForms.Properties {
     using System;
     
     
@@ -38,7 +38,7 @@ namespace ZeroInstall.Publish.WinForms.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ZeroInstall.Publish.WinForms.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ZeroInstall.Publish.EtoForms.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -144,16 +144,6 @@ namespace ZeroInstall.Publish.WinForms.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Keep
-        ///The implementation was supposed to stay the same.
-        /// </summary>
-        internal static string DigestKeep {
-            get {
-                return ResourceManager.GetString("DigestKeep", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The manifest digest has changed. Do you wish to replace the existing one?.
         /// </summary>
         internal static string DigestMismatch {
@@ -168,26 +158,6 @@ namespace ZeroInstall.Publish.WinForms.Properties {
         internal static string DigestOtherImplementations {
             get {
                 return ResourceManager.GetString("DigestOtherImplementations", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Replace
-        ///I changed the implementation on purpose.
-        /// </summary>
-        internal static string DigestReplace {
-            get {
-                return ResourceManager.GetString("DigestReplace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Discard
-        ///Discard unsaved changes.
-        /// </summary>
-        internal static string DiscardChanges {
-            get {
-                return ResourceManager.GetString("DiscardChanges", resourceCulture);
             }
         }
         
@@ -369,16 +339,6 @@ namespace ZeroInstall.Publish.WinForms.Properties {
         internal static string SaveAnyway {
             get {
                 return ResourceManager.GetString("SaveAnyway", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Save
-        ///Save changes.
-        /// </summary>
-        internal static string SaveChanges {
-            get {
-                return ResourceManager.GetString("SaveChanges", resourceCulture);
             }
         }
         

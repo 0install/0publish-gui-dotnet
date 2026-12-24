@@ -97,27 +97,12 @@ Váš kanál bude fungovat pouze lokálně, nikoli online.</value>
     <value>Popis</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Zachovat
-Implementace měla zůstat stejná</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Souhrn manifestu se změnil. Chcete nahradit stávající souhrn?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Všechny ostatní metody načítání pro tuto implementaci musí rovněž odpovídat novému souhrnu!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Nahradit
-Úmyslně jsem změnil implementaci</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Zrušit
-Zrušit neuložené změny</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ se skládá pouze z jednoho souboru EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Uložit i tak?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Uložit
-Uložit změny</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
