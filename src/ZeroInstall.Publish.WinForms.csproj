@@ -48,7 +48,7 @@
   <ItemGroup>
     <PackageReference Include="AeroWizard" Version="2.3.1" />
     <PackageReference Include="NanoByte.StructureEditor.WinForms" Version="4.3.0" />
-    <PackageReference Include="ZeroInstall.Publish" Version="2.30.1" />
+    <PackageReference Include="ZeroInstall.Publish" Version="2.30.2-rc-pre0061-3eeaeba" />
   </ItemGroup>
 
   <!-- Files to include with output -->
