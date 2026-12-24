@@ -89,7 +89,7 @@ public class FeedStructureEditor : StructureEditor<Feed>
            .AddList("browser-extension", x => x.BrowserExtensions, () => new() {ID = null!});
         Describe<AutoPlay>()
            .AddList("event", x => x.Events, () => new() {Name = null!})
-           .AddProperty("verb", x => PropertyPointer.For(() => x.Verb), () => new() {Name = "play"}, new DescriptionEditor<Verb>());
+           .AddRequiredProperty("verb", x => PropertyPointer.For(() => x.Verb), () => new() {Name = "play"}, new DescriptionEditor<Verb>());
         Describe<Model.Capabilities.ContextMenu>()
            .AddList("extension", x => x.Extensions, () => new() {Value = ".ext"});
         Describe<FileType>()
