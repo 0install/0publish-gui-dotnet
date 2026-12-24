@@ -97,27 +97,12 @@ Twój kanał będzie działał tylko lokalnie, a nie w Internecie.</value>
     <value>Opis</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Zachowaj
-Implementacja miała pozostać bez zmian</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Zmienił się skrót manifestu. Czy chcesz zastąpić dotychczasowy?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Wszystkie pozostałe metody pobierania danych w tej implementacji również muszą być zgodne z nowym skrótem!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Zastąp
-Celowo zmieniłem implementację</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Odrzuć
-Odrzuć niezapisane zmiany</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -196,11 +181,6 @@ składa się wyłącznie z jednego pliku EXE</value>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Zapisać mimo to?</value>
     <comment>Manually overriden.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Zapisz
-Zapisz zmiany</value>
-    <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">
     <value>Czy chcesz zapisać zmiany?</value>

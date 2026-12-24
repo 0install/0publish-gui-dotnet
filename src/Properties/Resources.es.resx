@@ -97,11 +97,6 @@ Tu feed solo funcionará de forma local y no en línea.</value>
     <value>Descripción</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Mantener
-Se suponía que la implementación debía seguir siendo la misma</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>El resumen del manifiesto ha cambiado. ¿Deseas sustituir el actual?</value>
     <comment>Automatically translated.</comment>
@@ -109,16 +104,6 @@ Se suponía que la implementación debía seguir siendo la misma</value>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Todos los demás métodos de recuperación de esta implementación también deben coincidir con el nuevo resumen!</value>
     <comment>Manually overriden.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Reemplazar
-He cambiado la implementación a propósito</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Deshacer
-Deshacer los cambios no guardados</value>
-    <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
     <value>Descargando imagen para la vista previa...</value>
@@ -195,11 +180,6 @@ consta únicamente de un archivo EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>¿Guardar de todos modos?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Guardar
-Guardar cambios</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

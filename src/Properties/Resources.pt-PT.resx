@@ -97,27 +97,12 @@ O seu feed só funcionará localmente e não online.</value>
     <value>Descrição</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Manter
-A implementação deveria permanecer a mesma</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>O resumo do manifesto foi alterado. Pretende substituir o existente?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Todos os outros métodos de recuperação para esta implementação também têm de corresponder ao novo resumo!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Substituir
-Alterei a implementação de propósito</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Descartar
-Descartar alterações não guardadas</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ consiste apenas num ficheiro EXE</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Guardar na mesma?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Guardar
-Guardar alterações</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

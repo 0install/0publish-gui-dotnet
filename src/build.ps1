@@ -18,7 +18,7 @@ function Run-MSBuild {
 
 echo "Build binaries"
 if ($env:CI) { $ci = "/p:ContinuousIntegrationBuild=True" }
-Run-MSBuild /v:Quiet /Restore /t:Build $ci /p:Configuration=Release /p:Version=$Version ZeroInstall.Publish.WinForms.slnx
+Run-MSBuild /v:Quiet /Restore /t:Build $ci /p:Configuration=Release /p:Version=$Version ZeroInstall.Publish.EtoForms.slnx
 Remove-Item ..\artifacts\Release\net48 -Recurse -Include *.xml,*.pdb,Microsoft.CodeAnalysis*
 
 popd

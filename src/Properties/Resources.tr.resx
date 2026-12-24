@@ -97,27 +97,12 @@ Bunu yaparsanız akışınız yerel kipte ve çevrim dışı olarak çalışır.
     <value>Açıklama</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Koru
-Bu uyarlamanın aynı şekilde kalması gerekiyordu</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Öge listesi karması değişti. Var olan dosya değiştirilsin mi?</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Bu uyarlama için yeni öge listesinin tüm diğer alma yöntemleriyle eşleşmesi gereklidir.</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Değiştir
-Uyarlamayı kasıtlı olarak değiştirdim</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Yok say
-Kaydedilmemiş değişiklikleri yok say</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ yalnızca bir EXE dosyasından oluşur</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Gene de kaydedilsin mi?</value>
-    <comment>Manually overriden.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Kaydet
-Değişiklikleri kaydet</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

@@ -1,29 +1,17 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
 /// Edits <see cref="Archive"/> instances.
 /// </summary>
-public partial class ArchiveEditor : ArchiveEditorShim
+public class ArchiveEditor : DownloadRetrievalMethodEditor<Archive>
 {
     public ArchiveEditor()
     {
-        InitializeComponent();
-
-        Bind(comboBoxMimeType, PropertyPointer.For(() => Target!.MimeType));
-        Bind(textBoxExtract, PropertyPointer.For(() => Target!.Extract));
-        Bind(textBoxDestination, PropertyPointer.For(() => Target!.Destination));
-
-        // ReSharper disable once CoVariantArrayConversion
-        comboBoxMimeType.Items.AddRange(Archive.KnownMimeTypes.Cast<object>().ToArray());
+        AddField("MIME Type:", Bind(new ComboBox {DataStore = Archive.KnownMimeTypes}, PropertyPointer.For(() => Target!.MimeType)));
+        AddField("Extract:", Bind(BuildDigestTextBox("the directory to extract from"), PropertyPointer.For(() => Target!.Extract)));
+        AddField("Destination:", Bind(BuildDigestTextBox("the directory to extract to"), PropertyPointer.For(() => Target!.Destination)));
     }
-
-    private void textBox_TextChanged(object sender, EventArgs e) => ShowUpdateHint(Resources.ManifestDigestChanged);
 }
-
-/// <summary>
-/// Non-generic base class for <see cref="ArchiveEditor"/>, because WinForms editor cannot handle generics.
-/// </summary>
-public class ArchiveEditorShim : DownloadRetrievalMethodEditor<Archive>;

@@ -3,7 +3,7 @@
 
 using System.Globalization;
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
 /// A common base for <see cref="DownloadRetrievalMethod"/> editors.
@@ -12,51 +12,29 @@ namespace ZeroInstall.Publish.WinForms.Controls;
 public abstract class DownloadRetrievalMethodEditor<T> : RetrievalMethodEditor<T>
     where T : DownloadRetrievalMethod
 {
-    #region Constructor
     protected DownloadRetrievalMethodEditor()
     {
-        Controls.Add(new Label
-        {
-            Location = new Point(0, 3),
-            AutoSize = true,
-            TabIndex = 0,
-            Text = Resources.SourceUrl + @":"
-        });
-
-        var textBoxHref = new UriTextBox
-        {
-            Location = new Point(77, 0),
-            Size = new Size(73, 20),
-            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-            TabIndex = 1,
-            HintText = Resources.RequiredUrl,
-            AllowRelative = true
-        };
+        var textBoxHref = new UriTextBox {PlaceholderText = Resources.RequiredUrl, AllowRelative = true};
         textBoxHref.TextChanged += delegate { ShowUpdateHint(Resources.ManifestDigestChanged); };
-        Bind(textBoxHref, PropertyPointer.For(() => Target!.Href));
+        AddField(Resources.SourceUrl + ":", Bind(textBoxHref, PropertyPointer.For(() => Target!.Href)));
 
-        Controls.Add(new Label
-        {
-            Location = new Point(0, 29),
-            AutoSize = true,
-            TabIndex = 2,
-            Text = Resources.FileSize + @":"
-        });
-
-        var textBoxSize = new HintTextBox
-        {
-            Location = new Point(77, 26),
-            Size = new Size(73, 20),
-            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-            TabIndex = 3,
-            HintText = Resources.RequiredBytes
-        };
-        Bind(textBoxSize,
+        var textBoxSize = new TextBox {PlaceholderText = Resources.RequiredBytes};
+        AddField(Resources.FileSize + ":", Bind(textBoxSize,
             PropertyPointer.For(
                 getValue: () => Target!.Size.ToString(CultureInfo.InvariantCulture),
-                setValue: value => Target!.Size = string.IsNullOrEmpty(value) ? default : long.Parse(value)));
+                setValue: value => Target!.Size = string.IsNullOrEmpty(value) ? default : long.Parse(value))));
     }
-    #endregion
+
+    /// <summary>
+    /// Creates a text box for a value that influences the manifest digest.
+    /// </summary>
+    /// <param name="placeholderText">A text to be displayed when the text box is empty.</param>
+    protected TextBox BuildDigestTextBox(string placeholderText)
+    {
+        var textBox = new TextBox {PlaceholderText = placeholderText};
+        textBox.TextChanged += delegate { ShowUpdateHint(Resources.ManifestDigestChanged); };
+        return textBox;
+    }
 
     /// <inheritdoc/>
     protected override void UpdateHint()

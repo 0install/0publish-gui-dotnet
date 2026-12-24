@@ -1,28 +1,42 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
 /// Edits <see cref="Feed"/> instances.
 /// </summary>
-public partial class FeedEditor : FeedEditorShim
+public class FeedEditor : NodeEditorBase<Feed>
 {
     public FeedEditor()
     {
-        InitializeComponent();
+        var textBoxName = new TextBox {PlaceholderText = "the application's name (required)"};
+        var textBoxUri = new UriTextBox {PlaceholderText = "HTTP URI where the feed will be uploaded (required, unless local-only)", HttpOnly = true};
+        var textBoxSummary = new LocalizableTextBox(multiline: false) {PlaceholderText = "Summary (required)"};
+        var textBoxHomepage = new UriTextBox {PlaceholderText = "website with information about the application"};
+        var checkBoxNeedsTerminal = new CheckBox {Text = "Needs a terminal (command-line application)"};
+        var comboBoxMinimumZeroInstallVersion = new ComboBox
+        {
+            Width = 84,
+            DataStore = ["", "0.18", "0.20", "0.21", "0.24", "0.28", "0.48", "0.54", "1.0", "1.1", "1.2", "1.10", "1.12", "1.13", "1.15", "2.0", "2.1"]
+        };
 
-        Bind(textBoxName, PropertyPointer.For(() => Target!.Name));
-        Bind(textBoxUri, PropertyPointer.For(() => (Uri)Target!.Uri, value => Target!.Uri = (value == null) ? null : new FeedUri(value)));
-        Bind(textBoxDescription, () => Target!.Descriptions);
-        Bind(textBoxSummary, () => Target!.Summaries);
-        Bind(textBoxHomepage, PropertyPointer.For(() => Target!.Homepage));
-        Bind(checkBoxNeedTerminal, PropertyPointer.For(() => Target!.NeedsTerminal));
-        Bind(comboBoxMinimumZeroInstallVersion, PropertyPointer.For(() => Target!.MinInjectorVersionString));
+        Content = VerticalStack(6,
+            new TableLayout
+            {
+                Spacing = new(8, 6),
+                Rows =
+                {
+                    new TableRow(FieldLabel("Name:"), new TableCell(Bind(textBoxName, PropertyPointer.For(() => Target!.Name)), scaleWidth: true)),
+                    new TableRow(FieldLabel("Uri:"), Bind(textBoxUri, PropertyPointer.For(() => (Uri)Target!.Uri, value => Target!.Uri = (value == null) ? null : new FeedUri(value)))),
+                    new TableRow(FieldLabel(Resources.Summary + ":"), Bind(textBoxSummary, () => Target?.Summaries)),
+                    new TableRow(new Label {Text = Resources.Description + ":"}, Bind(new LocalizableTextBox(), () => Target?.Descriptions)),
+                    new TableRow(FieldLabel("Homepage:"), Bind(textBoxHomepage, PropertyPointer.For(() => Target!.Homepage)))
+                }
+            },
+            Bind(checkBoxNeedsTerminal, PropertyPointer.For(() => Target!.NeedsTerminal)),
+            HorizontalStack(8,
+                FieldLabel("Minimum Zero Install version:"),
+                Bind(comboBoxMinimumZeroInstallVersion, PropertyPointer.For(() => Target!.MinInjectorVersionString))));
     }
 }
-
-/// <summary>
-/// Non-generic base class for <see cref="FeedEditor"/>, because WinForms editor cannot handle generics.
-/// </summary>
-public class FeedEditorShim : NodeEditorBase<Feed>;

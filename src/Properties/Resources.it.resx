@@ -97,27 +97,12 @@ Il tuo feed funzionerà solo in locale e non online.</value>
     <value>Descrizione</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DigestKeep" xml:space="preserve">
-    <value>Mantenere
-L'implementazione avrebbe dovuto rimanere invariata</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DigestMismatch" xml:space="preserve">
     <value>Il riepilogo del manifesto è stato modificato. Desideri sostituire quello esistente?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DigestOtherImplementations" xml:space="preserve">
     <value>Anche tutti gli altri metodi di recupero per questa implementazione devono corrispondere al nuovo digest!</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DigestReplace" xml:space="preserve">
-    <value>Sostituisci
-Ho modificato l'implementazione di proposito</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DiscardChanges" xml:space="preserve">
-    <value>Annulla
-Annulla le modifiche non salvate</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DownloadingPeviewImage" xml:space="preserve">
@@ -195,11 +180,6 @@ Annulla le modifiche non salvate</value>
   </data>
   <data name="SaveAnyway" xml:space="preserve">
     <value>Salvare comunque?</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="SaveChanges" xml:space="preserve">
-    <value>Salva
-Salva le modifiche</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SaveQuestion" xml:space="preserve">

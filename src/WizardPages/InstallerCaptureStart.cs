@@ -1,20 +1,36 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
 using ZeroInstall.Publish.Capture;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private void pageInstallerCaptureStart_Commit(object sender, WizardPageConfirmEventArgs e)
+    private readonly WizardPage _pageInstallerCaptureStart = new() {Title = "Installer Capture"};
+
+    private void SetupInstallerCaptureStart()
+    {
+        var buttonSkipCapture = new Button {Text = "&Skip >"};
+        buttonSkipCapture.Click += delegate { SkipCapture(); };
+
+        _pageInstallerCaptureStart.Content = VerticalStack(12,
+            PageLabel("We will now capture a snapshot of the system's current state. After running the installer we will create another snapshot and compare to the two in order to determine what changes the installer made."),
+            PageLabel("Important: For best results you should do this in a pristine VM with nothing installed except for the operating system and Zero Install."),
+            Spacer,
+            ButtonBar(Spacer, buttonSkipCapture));
+        _pageInstallerCaptureStart.Initialize += delegate { _installerCapture.CaptureSession = null; }; // Discard previous session if the user went back
+        _pageInstallerCaptureStart.Commit += OnInstallerCaptureStartCommit;
+    }
+
+    private void OnInstallerCaptureStartCommit(object? sender, CancelEventArgs e)
     {
         try
         {
             var captureSession = CaptureSession.Start(_feedBuilder);
 
-            using (var handler = new DialogTaskHandler(this))
+            using (var handler = new EtoDialogTaskHandler(this))
                 _installerCapture.RunInstaller(handler);
 
             _installerCapture.CaptureSession = captureSession;
@@ -33,13 +49,13 @@ partial class NewFeedWizard
         #endregion
     }
 
-    private void buttonSkipCapture_Click(object sender, EventArgs e)
+    private void SkipCapture()
     {
         if (!Msg.YesNo(this, Resources.AskSkipCapture, MsgSeverity.Info)) return;
 
         try
         {
-            using var handler = new DialogTaskHandler(this);
+            using var handler = new EtoDialogTaskHandler(this);
             _installerCapture.ExtractInstallerAsArchive(_feedBuilder, handler);
         }
         #region Error handling
@@ -61,6 +77,6 @@ partial class NewFeedWizard
         }
         #endregion
 
-        wizardControl.NextPage(pageArchiveExtract, skipCommit: true);
+        NextPage(_pageArchiveExtract, skipCommit: true);
     }
 }

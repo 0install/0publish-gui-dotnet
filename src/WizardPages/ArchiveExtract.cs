@@ -1,41 +1,50 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private Archive? _archive;
+    private readonly WizardPage _pageArchiveExtract = new() {Title = "Archive"};
+    private readonly ListBox _listBoxExtract = new() {Height = 150};
 
-    private void pageArchiveExtract_Initialize(object sender, WizardPageInitEventArgs e)
+    private void SetupArchiveExtract()
     {
-        _archive = (Archive)_feedBuilder.RetrievalMethod!;
-
-        listBoxExtract.BeginUpdate();
-        listBoxExtract.Items.Clear();
-
-        var baseDirectory = new DirectoryInfo(_feedBuilder.TemporaryDirectory!);
-        baseDirectory.Walk(dir => listBoxExtract.Items.Add(dir.RelativeTo(baseDirectory)));
-        listBoxExtract.SelectedItem = baseDirectory.WalkThroughPrefix().RelativeTo(baseDirectory);
-
-        listBoxExtract.EndUpdate();
+        _pageArchiveExtract.Content = VerticalStack(12,
+            PageLabel("What is the top-level directory of the application in the archive? (Just leave the default if you are not sure.)"),
+            new StackLayoutItem(_listBoxExtract, expand: true));
+        _pageArchiveExtract.Initialize += OnArchiveExtractInitialize;
+        _pageArchiveExtract.Commit += OnArchiveExtractCommit;
     }
 
-    private void pageArchiveExtract_Commit(object sender, WizardPageConfirmEventArgs e)
+    private void OnArchiveExtractInitialize(object? sender, EventArgs e)
     {
-        using (var handler = new DialogTaskHandler(this))
+        var baseDirectory = new DirectoryInfo(_feedBuilder.TemporaryDirectory!);
+        var directories = new List<object>();
+        baseDirectory.Walk(dir => directories.Add(dir.RelativeTo(baseDirectory)));
+
+        _listBoxExtract.DataStore = directories;
+        _listBoxExtract.SelectedValue = baseDirectory.WalkThroughPrefix().RelativeTo(baseDirectory);
+    }
+
+    private void OnArchiveExtractCommit(object? sender, CancelEventArgs e)
+    {
+        var archive = (Archive)_feedBuilder.RetrievalMethod!;
+        string extract = _listBoxExtract.SelectedValue as string ?? "";
+
+        using (var handler = new EtoDialogTaskHandler(this))
         {
-            if (Paths.IsBreakout(listBoxExtract.Text))
+            if (Paths.IsBreakout(extract))
             {
                 e.Cancel = true;
                 Msg.Inform(this, Resources.ArchiveBreakoutPath, MsgSeverity.Error);
                 return;
             }
 
-            _archive.Extract = listBoxExtract.Text ?? "";
-            _feedBuilder.ImplementationDirectory = Paths.Combine(_feedBuilder.TemporaryDirectory!, Paths.ToNative(_archive.Extract)!);
+            archive.Extract = extract;
+            _feedBuilder.ImplementationDirectory = Paths.Combine(_feedBuilder.TemporaryDirectory!, Paths.ToNative(archive.Extract)!);
 
             try
             {

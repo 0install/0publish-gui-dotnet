@@ -1,23 +1,34 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
 using ZeroInstall.Publish.EntryPoints;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private void pageEntryPoint_Initialize(object sender, WizardPageInitEventArgs e)
+    private readonly WizardPage _pageEntryPoint = new() {Title = "Entry point"};
+    private readonly ListBox _listBoxEntryPoint = new() {Height = 150};
+
+    private void SetupEntryPoint()
     {
-        listBoxEntryPoint.Items.Clear();
-        listBoxEntryPoint.Items.AddRange(_feedBuilder.Candidates.Cast<object>().ToArray());
-        listBoxEntryPoint.SelectedItem = _feedBuilder.MainCandidate;
+        _pageEntryPoint.Content = VerticalStack(12,
+            PageLabel("Which file starts the main application?"),
+            new StackLayoutItem(_listBoxEntryPoint, expand: true));
+        _pageEntryPoint.Initialize += OnEntryPointInitialize;
+        _pageEntryPoint.Commit += OnEntryPointCommit;
     }
 
-    private void pageEntryPoint_Commit(object sender, WizardPageConfirmEventArgs e)
+    private void OnEntryPointInitialize(object? sender, EventArgs e)
     {
-        _feedBuilder.MainCandidate = listBoxEntryPoint.SelectedItem as Candidate;
+        _listBoxEntryPoint.DataStore = _feedBuilder.Candidates.Cast<object>().ToList();
+        _listBoxEntryPoint.SelectedValue = _feedBuilder.MainCandidate;
+    }
+
+    private void OnEntryPointCommit(object? sender, CancelEventArgs e)
+    {
+        _feedBuilder.MainCandidate = _listBoxEntryPoint.SelectedValue as Candidate;
         if (_feedBuilder.MainCandidate == null)
         {
             e.Cancel = true;

@@ -1,25 +1,16 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
 /// Edits <see cref="SingleFile"/> instances.
 /// </summary>
-public partial class SingleFileEditor : SingleFileEditorShim
+public class SingleFileEditor : DownloadRetrievalMethodEditor<SingleFile>
 {
     public SingleFileEditor()
     {
-        InitializeComponent();
-
-        Bind(textBoxDestination, PropertyPointer.For(() => Target!.Destination));
-        Bind(checkBoxExecutable, PropertyPointer.For(() => Target!.Executable));
+        AddField("Destination:", Bind(BuildDigestTextBox("the local file name to use (required)"), PropertyPointer.For(() => Target!.Destination)));
+        AddField("", Bind(new CheckBox {Text = "Executable"}, PropertyPointer.For(() => Target!.Executable)));
     }
-
-    private void textBox_TextChanged(object sender, EventArgs e) => ShowUpdateHint(Resources.ManifestDigestChanged);
 }
-
-/// <summary>
-/// Non-generic base class for <see cref="SingleFileEditor"/>, because WinForms editor cannot handle generics.
-/// </summary>
-public class SingleFileEditorShim : DownloadRetrievalMethodEditor<SingleFile>;

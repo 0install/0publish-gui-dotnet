@@ -1,37 +1,25 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
-/// A common base for <see cref="IDependencyContainer"/> editors.
+/// A common base for <see cref="IDescriptionContainer"/> editors.
 /// </summary>
-/// <typeparam name="T">The type of <see cref="IDependencyContainer"/> to edit.</typeparam>
+/// <typeparam name="T">The type of <see cref="IDescriptionContainer"/> to edit.</typeparam>
 public class DescriptionEditor<T> : NodeEditorBase<T>
     where T : class, IDescriptionContainer
 {
-    protected readonly LocalizableTextBox TextBoxDescription;
-    protected readonly PropertyGridNodeEditor<T> EditorControl;
+    /// <summary>
+    /// The controls making up the editor, from top to bottom.
+    /// </summary>
+    protected readonly StackLayout Stack;
 
     public DescriptionEditor()
     {
-        TextBoxDescription = new LocalizableTextBox
-        {
-            Location = new Point(0, 0),
-            Size = new Size(Width, 76),
-            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-            TabIndex = 1,
-            HintText = Resources.Description
-        };
-        Bind(TextBoxDescription, () => Target?.Descriptions);
-
-        EditorControl = new PropertyGridNodeEditor<T>
-        {
-            Location = new Point(0, TextBoxDescription.Bottom + 6),
-            Size = new Size(Width, Height - TextBoxDescription.Bottom - 6),
-            Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top | AnchorStyles.Bottom,
-            TabIndex = 2
-        };
-        Bind(EditorControl, () => Target);
+        Content = Stack = VerticalStack(6,
+            new Label {Text = Resources.Description + ":"},
+            Bind(new LocalizableTextBox(), () => Target?.Descriptions),
+            new StackLayoutItem(Bind(new PropertyEditorNodeEditor<T>(), () => Target), expand: true));
     }
 }

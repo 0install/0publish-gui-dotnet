@@ -1,32 +1,40 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using AeroWizard;
+using System.ComponentModel;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 partial class NewFeedWizard
 {
-    private void buttonSelectInstallationDir_Click(object sender, EventArgs e)
+    private readonly WizardPage _pageInstallerCaptureDiff = new() {Title = "Installer Capture"};
+    private readonly TextBox _textBoxInstallationDir = new() {PlaceholderText = "Directory path; leave empty to auto-detect"};
+
+    private void SetupInstallerCaptureDiff()
     {
-        using var folderBrowserDialog = new FolderBrowserDialog
-        {
-            RootFolder = Environment.SpecialFolder.MyComputer,
-            SelectedPath = textBoxInstallationDir.Text
-        };
-        folderBrowserDialog.ShowDialog(this);
-        textBoxInstallationDir.Text = folderBrowserDialog.SelectedPath;
+        _pageInstallerCaptureDiff.Content = VerticalStack(12,
+            PageLabel("Make sure the installer has finished installing the application. When you are ready, continue to capture a second snapshot."),
+            Group("Where did you install the application?", WithButton(_textBoxInstallationDir, BrowseButton(SelectInstallationDir))));
+        _pageInstallerCaptureDiff.Commit += OnInstallerCaptureDiffCommit;
     }
 
-    private void pageInstallerCaptureDiff_Commit(object sender, WizardPageConfirmEventArgs e)
+    private void SelectInstallationDir()
+    {
+        using var dialog = new SelectFolderDialog();
+        if (_textBoxInstallationDir.Text.Length > 0) dialog.Directory = _textBoxInstallationDir.Text;
+        if (dialog.ShowDialog(this) == DialogResult.Ok)
+            _textBoxInstallationDir.Text = dialog.Directory;
+    }
+
+    private void OnInstallerCaptureDiffCommit(object? sender, CancelEventArgs e)
     {
         var session = _installerCapture.CaptureSession;
         if (session == null) return;
 
         try
         {
-            session.InstallationDir = textBoxInstallationDir.Text;
-            using var handler = new DialogTaskHandler(this);
+            session.InstallationDir = _textBoxInstallationDir.Text;
+            using var handler = new EtoDialogTaskHandler(this);
             session.Diff(handler);
         }
         #region Error handling
@@ -41,10 +49,10 @@ partial class NewFeedWizard
 
         try
         {
-            using (var handler = new DialogTaskHandler(this))
+            using (var handler = new EtoDialogTaskHandler(this))
                 _installerCapture.ExtractInstallerAsArchive(_feedBuilder, handler);
 
-            pageInstallerCaptureDiff.NextPage = pageArchiveExtract;
+            _pageInstallerCaptureDiff.NextPage = _pageArchiveExtract;
         }
         catch (OperationCanceledException)
         {
@@ -54,7 +62,7 @@ partial class NewFeedWizard
         {
             Log.Warn("Feed Wizard: Failed to extract installer", ex);
             Msg.Inform(this, Resources.InstallerExtractFailed + Environment.NewLine + Resources.InstallerNeedAltSource, MsgSeverity.Info);
-            pageInstallerCaptureDiff.NextPage = pageInstallerCollectFiles;
+            _pageInstallerCaptureDiff.NextPage = _pageInstallerCollectFiles;
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -63,6 +71,4 @@ partial class NewFeedWizard
             Msg.Inform(this, ex.GetMessageWithInner(), MsgSeverity.Error);
         }
     }
-
-    private void pageInstallerCaptureDiff_Rollback(object sender, WizardPageConfirmEventArgs e) => _installerCapture.CaptureSession = null;
 }

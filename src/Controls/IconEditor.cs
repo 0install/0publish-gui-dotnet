@@ -1,102 +1,100 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.Drawing.Imaging;
-using Icon = ZeroInstall.Model.Icon;
-
-namespace ZeroInstall.Publish.WinForms.Controls;
+namespace ZeroInstall.Publish.EtoForms.Controls;
 
 /// <summary>
-/// Edits <see cref="Model.Icon"/> instances.
+/// Edits <see cref="Icon"/> instances.
 /// </summary>
-public partial class IconEditor : IconEditorShim
+public class IconEditor : NodeEditorBase<Icon>
 {
-    #region Constructor
+    private readonly ComboBox _comboBoxMimeType = new() {DataStore = Icon.KnownMimeTypes};
+    private readonly UriTextBox _textBoxHref = new() {PlaceholderText = "HTTP Address (required)", HttpOnly = true};
+    private readonly ImageView _imagePreview = new() {Size = new(120, 120)};
+    private readonly Label _labelStatus = new() {Wrap = WrapMode.Word};
+
     public IconEditor()
     {
-        InitializeComponent();
-        Bind(textBoxHref, PropertyPointer.For(() => Target!.Href));
-        Bind(comboBoxMimeType, PropertyPointer.For(() => Target!.MimeType));
+        var buttonPreview = new Button {Text = "Preview"};
+        buttonPreview.Click += async delegate { await PreviewAsync(); };
 
-        // ReSharper disable once CoVariantArrayConversion
-        comboBoxMimeType.Items.AddRange(Icon.KnownMimeTypes);
+        Content = VerticalStack(6,
+            new TableLayout
+            {
+                Spacing = new(8, 6),
+                Rows =
+                {
+                    new TableRow(FieldLabel("MIME Type:"), new TableCell(Bind(_comboBoxMimeType, PropertyPointer.For(() => Target!.MimeType)), scaleWidth: true)),
+                    new TableRow(FieldLabel("Icon URL:"), Bind(_textBoxHref, PropertyPointer.For(() => Target!.Href)))
+                }
+            },
+            HorizontalStack(0, buttonPreview),
+            new TableLayout
+            {
+                Spacing = new(6, 0),
+                Rows = {new TableRow(new TableLayout(_imagePreview, null), new TableCell(_labelStatus, scaleWidth: true))}
+            });
     }
-    #endregion
 
-    #region Preview
-    private async void buttonPreview_Click(object sender, EventArgs e)
+    private async Task PreviewAsync()
     {
-        if (!textBoxHref.IsValid || textBoxHref.Uri == null) return;
+        if (!_textBoxHref.IsValid || _textBoxHref.Uri is not {} href) return;
 
-        pictureBoxPreview.Image = null;
+        _imagePreview.Image = null;
         ShowStatusMessage(SystemColors.ControlText, Resources.DownloadingPeviewImage);
 
         try
         {
-            var icon = await Task.Run(() => GetImageFromUrl(textBoxHref.Uri));
+            byte[] data = await Task.Run(() => Download(href));
             if (IsDisposed) return; // A different node was selected during the download
 
-            if (icon.RawFormat.Equals(ImageFormat.Png))
-            {
-                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) SetMimeType(Icon.MimeTypePng);
-                else if (comboBoxMimeType.Text != Icon.MimeTypePng) ShowStatusMessage(Color.Red, string.Format(Resources.WrongMimeType, Icon.MimeTypePng));
-                else ShowStatusMessage(Color.Green, "OK");
-            }
-            else if (icon.RawFormat.Equals(ImageFormat.Icon))
-            {
-                if (string.IsNullOrEmpty(comboBoxMimeType.Text)) SetMimeType(Icon.MimeTypeIco);
-                else if (comboBoxMimeType.Text != Icon.MimeTypeIco) ShowStatusMessage(Color.Red, string.Format(Resources.WrongMimeType, Icon.MimeTypeIco));
-                else ShowStatusMessage(Color.Green, "OK");
-            }
-            else ShowStatusMessage(Color.Red, Resources.ImageFormatNotSupported);
+            var image = new Bitmap(data);
 
-            pictureBoxPreview.Image = icon;
+            if (DetectMimeType(data) is not {} mimeType) ShowStatusMessage(Colors.Red, Resources.ImageFormatNotSupported);
+            else if (string.IsNullOrEmpty(_comboBoxMimeType.Text)) SetMimeType(mimeType);
+            else if (_comboBoxMimeType.Text != mimeType) ShowStatusMessage(Colors.Red, string.Format(Resources.WrongMimeType, mimeType));
+            else ShowStatusMessage(Colors.Green, "OK");
+
+            _imagePreview.Image = image;
         }
         catch (Exception ex)
         {
-            ShowStatusMessage(Color.Red, ex.Message);
+            if (!IsDisposed) ShowStatusMessage(Colors.Red, ex.Message);
         }
     }
 
     private void SetMimeType(string value)
     {
         SetValue(PropertyPointer.For(() => Target!.MimeType), value);
-        comboBoxMimeType.Text = value;
+        _comboBoxMimeType.Text = value;
+        ShowStatusMessage(Colors.Green, "OK");
+    }
+
+    private static byte[] Download(Uri url)
+    {
+        using var response = WebRequest.Create(url).GetResponse();
+        using var stream = response.GetResponseStream();
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        return memory.ToArray();
     }
 
     /// <summary>
-    /// Downloads an <see cref="Image"/> from a specific url.
+    /// Determines the MIME type of an image based on its file signature.
     /// </summary>
-    /// <param name="url">To an <see cref="Image"/>.</param>
-    /// <returns>The downloaded <see cref="Image"/>.</returns>
-    /// <exception cref="WebException">The image file could not be downloaded.</exception>
-    /// <exception cref="InvalidDataException">The downloaded data is not a valid image files.</exception>
-    private static Image GetImageFromUrl(Uri url)
+    /// <returns>The MIME type; <c>null</c> if the image format is not supported by Zero Install.</returns>
+    private static string? DetectMimeType(byte[] data)
     {
-        try
-        {
-            using var imageStream = WebRequest.Create(url).GetResponse().GetResponseStream();
-            return Image.FromStream(imageStream);
-        }
-        #region Error handling
-        catch (ArgumentException ex)
-        {
-            // Wrap exception since only certain exception types are allowed
-            throw new InvalidDataException(ex.Message, ex);
-        }
-        #endregion
+        bool StartsWith(params byte[] signature) => data.Take(signature.Length).SequenceEqual(signature);
+
+        if (StartsWith(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) return Icon.MimeTypePng;
+        if (StartsWith(0x00, 0x00, 0x01, 0x00)) return Icon.MimeTypeIco;
+        return null;
     }
 
     private void ShowStatusMessage(Color color, string message)
     {
-        lableStatus.Text = message;
-        lableStatus.ForeColor = color;
-        lableStatus.Visible = true;
+        _labelStatus.Text = message;
+        _labelStatus.TextColor = color;
     }
-    #endregion
 }
-
-/// <summary>
-/// Non-generic base class for <see cref="IconEditor"/>, because WinForms editor cannot handle generics.
-/// </summary>
-public class IconEditorShim : NodeEditorBase<Icon>;

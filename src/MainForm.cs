@@ -3,15 +3,16 @@
 
 using System.Diagnostics;
 using NanoByte.Common.Info;
-using NanoByte.Common.Threading;
+using ZeroInstall.Publish.EtoForms.Controls;
 using ZeroInstall.Store.Trust;
+using MenuCommand = Eto.Forms.Command;
 
-namespace ZeroInstall.Publish.WinForms;
+namespace ZeroInstall.Publish.EtoForms;
 
 /// <summary>
 /// The main GUI for the Zero Install Feed Editor.
 /// </summary>
-internal partial class MainForm : Form
+internal class MainForm : Form
 {
     #region Properties
     private FeedEditing? _feedEditing;
@@ -32,7 +33,7 @@ internal partial class MainForm : Form
                 _feedEditing.RedoEnabledChanged += UpdateUndoButtons;
                 _feedEditing.TargetUpdated += _ => ResolveInternalReferences(); // Raised after SignedFeed has been updated, unlike UndoEnabledChanged
 
-                feedStructureEditor.Open(_feedEditing);
+                _feedStructureEditor.Open(_feedEditing);
                 UpdateUndoButtons();
                 ResolveInternalReferences();
             }
@@ -43,8 +44,8 @@ internal partial class MainForm : Form
 
     private void UpdateUndoButtons()
     {
-        menuUndo.Enabled = buttonUndo.Enabled = _feedEditing?.UndoEnabled ?? false;
-        menuRedo.Enabled = buttonRedo.Enabled = _feedEditing?.RedoEnabled ?? false;
+        _commandUndo.Enabled = _feedEditing?.UndoEnabled ?? false;
+        _commandRedo.Enabled = _feedEditing?.RedoEnabled ?? false;
     }
 
     private void ResolveInternalReferences()
@@ -62,6 +63,9 @@ internal partial class MainForm : Form
 
     #region Constructor
     private readonly IOpenPgp _openPgp;
+    private readonly FeedStructureEditor _feedStructureEditor = new();
+    private readonly DropDown _dropDownKeys = new() {Width = 250};
+    private readonly MenuCommand _commandUndo, _commandRedo;
 
     /// <summary>
     /// Creates a new feed editing form.
@@ -70,112 +74,121 @@ internal partial class MainForm : Form
     /// <param name="openPgp">The OpenPGP-compatible system used to create signatures.</param>
     public MainForm(FeedEditing feedEditing, IOpenPgp openPgp)
     {
-        InitializeComponent();
         _openPgp = openPgp;
+
+        Title = "Zero Install Feed Editor";
+        Icon = Images.AppIcon;
+        MinimumSize = new(493, 340);
+
+        var modifier = Application.Instance.CommonModifier;
+        var commandNew = BuildCommand("&New", New, "New", Images.New, modifier | Keys.N);
+        var commandNewWizard = BuildCommand("New (&Wizard)...", NewWizard, "New (Wizard)", Images.NewWizard);
+        var commandOpen = BuildCommand("&Open...", Open, "Open", Images.Open, modifier | Keys.O);
+        var commandSave = BuildCommand("&Save", SaveFeed, "Save", Images.Save, modifier | Keys.S);
+        var commandSaveAs = BuildCommand("Save &As...", SaveFeedAs);
+        _commandUndo = BuildCommand("&Undo", _feedStructureEditor.Undo, "Undo", Images.Undo, modifier | Keys.Z);
+        _commandRedo = BuildCommand("&Redo", _feedStructureEditor.Redo, "Redo", Images.Redo, modifier | Keys.Y);
+
+        Menu = new MenuBar
+        {
+            Items =
+            {
+                new SubMenuItem {Text = "&File", Items = {commandNew, commandNewWizard, commandOpen, new SeparatorMenuItem(), commandSave, commandSaveAs}},
+                new SubMenuItem {Text = "&Edit", Items = {_commandUndo, _commandRedo}}
+            },
+            QuitItem = BuildCommand("E&xit", Close),
+            AboutItem = BuildCommand("&About", () => Msg.Inform(this, AppInfo.Current.Name + " " + AppInfo.Current.Version, MsgSeverity.Info))
+        };
+        ToolBar = new ToolBar
+        {
+            Items = {commandNew, commandNewWizard, commandOpen, commandSave, new SeparatorToolItem(), _commandUndo, _commandRedo}
+        };
+
+        _dropDownKeys.SelectedValueChanged += delegate { OnKeySelected(); };
+        Content = new TableLayout
+        {
+            Padding = 7,
+            Spacing = new(0, 7),
+            Rows =
+            {
+                HorizontalStack(6, Spacer, FieldLabel("GnuPG &key:"), _dropDownKeys),
+                new TableRow(_feedStructureEditor) {ScaleHeight = true}
+            }
+        };
+
+        Closing += (_, e) => e.Cancel = !Try(AskForChangeSave);
+
+        this.SetInitialClientSize(new(681, 636));
+        LoadComplete += delegate { this.CenterOnScreen(); };
 
         FeedEditing = feedEditing;
     }
-    #endregion
 
-    #region Event handlers
-    private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+    private static MenuCommand BuildCommand(string menuText, Action action, string? toolTip = null, Image? image = null, Keys shortcut = Keys.None)
+        => new((_, _) => Try(action)) {MenuText = menuText, ToolTip = toolTip, Image = image, Shortcut = shortcut};
+
+    /// <summary>
+    /// Runs an action that may be canceled by the user.
+    /// </summary>
+    /// <returns><c>true</c> if the action was completed; <c>false</c> if it was canceled.</returns>
+    private static bool Try(Action action)
     {
         try
         {
-            AskForChangeSave();
-            e.Cancel = false; // Invalid input was discarded and therefore should not prevent closing
+            action();
+            return true;
         }
         catch (OperationCanceledException)
         {
-            e.Cancel = true;
+            return false;
         }
     }
-
-    private void menuNew_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            AskForChangeSave();
-
-            FeedEditing = new FeedEditing();
-            comboBoxKeys.SelectedItem = null;
-        }
-        catch (OperationCanceledException)
-        {}
-    }
-
-    private void menuNewWizard_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            AskForChangeSave();
-
-            var result = NewFeedWizard.Run(_openPgp, this);
-            if (result != null) FeedEditing = new FeedEditing(result);
-        }
-        catch (OperationCanceledException)
-        {}
-    }
-
-    private void menuOpen_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            AskForChangeSave();
-            FeedEditing = OpenFeed(this);
-        }
-        catch (OperationCanceledException)
-        {}
-    }
-
-    private void menuSave_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            SaveFeed();
-        }
-        catch (OperationCanceledException)
-        {}
-    }
-
-    private void menuSaveAs_Click(object sender, EventArgs e)
-    {
-        try
-        {
-            SaveFeedAs();
-        }
-        catch (OperationCanceledException)
-        {}
-    }
-
-    private void menuExit_Click(object sender, EventArgs e) => Close();
-
-    private void menuUndo_Click(object sender, EventArgs e) => feedStructureEditor.Undo();
-
-    private void menuRedo_Click(object sender, EventArgs e) => feedStructureEditor.Redo();
-
-    private void menuAbout_Click(object sender, EventArgs e) => Msg.Inform(this, AppInfo.Current.Name + @" " + AppInfo.Current.Version, MsgSeverity.Info);
     #endregion
 
     #region Storage
-    internal static FeedEditing OpenFeed(IWin32Window? owner = null)
+    private void New()
     {
-        using var openFileDialog = new OpenFileDialog {Filter = Resources.FileDialogFilter};
-        if (openFileDialog.ShowDialog(owner) != DialogResult.OK) throw new OperationCanceledException();
+        AskForChangeSave();
+        FeedEditing = new FeedEditing();
+    }
+
+    private void NewWizard()
+    {
+        AskForChangeSave();
+
+        var result = NewFeedWizard.Run(_openPgp, this);
+        if (result != null) FeedEditing = new FeedEditing(result);
+    }
+
+    private void Open()
+    {
+        AskForChangeSave();
+        FeedEditing = OpenFeed(this);
+    }
+
+    /// <summary>
+    /// Asks the user to select a feed file and loads it.
+    /// </summary>
+    /// <exception cref="OperationCanceledException">The user canceled or the feed could not be loaded.</exception>
+    internal static FeedEditing OpenFeed(Control owner)
+    {
+        using var dialog = new OpenFileDialog();
+        dialog.AddFilters(Resources.FileDialogFilter);
+        if (dialog.ShowDialog(owner) != DialogResult.Ok) throw new OperationCanceledException();
 
         try
         {
-            return FeedEditing.Load(openFileDialog.FileName);
+            return FeedEditing.Load(dialog.FileName);
         }
         #region Error handling
         catch (Exception ex) when (ex is IOException or InvalidDataException)
         {
-            Msg.Inform(null, ex.GetMessageWithInner(), MsgSeverity.Warn);
+            Msg.Inform(owner, ex.GetMessageWithInner(), MsgSeverity.Warn);
             throw new OperationCanceledException();
         }
         catch (UnauthorizedAccessException ex)
         {
-            Msg.Inform(null, ex.GetMessageWithInner(), MsgSeverity.Error);
+            Msg.Inform(owner, ex.GetMessageWithInner(), MsgSeverity.Error);
             throw new OperationCanceledException();
         }
         #endregion
@@ -193,9 +206,10 @@ internal partial class MainForm : Form
     {
         CommitPendingChanges();
 
-        using var saveFileDialog = new SaveFileDialog {Filter = Resources.FileDialogFilter};
-        if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
-            SaveFeed(saveFileDialog.FileName);
+        using var dialog = new SaveFileDialog();
+        dialog.AddFilters(Resources.FileDialogFilter);
+        if (dialog.ShowDialog(this) == DialogResult.Ok)
+            SaveFeed(dialog.FileName);
         else
             throw new OperationCanceledException();
     }
@@ -206,7 +220,7 @@ internal partial class MainForm : Form
     /// <exception cref="OperationCanceledException">There is invalid input that cannot be applied.</exception>
     private void CommitPendingChanges()
     {
-        if (feedStructureEditor.TryCommitPendingChanges()) return;
+        if (_feedStructureEditor.TryCommitPendingChanges()) return;
 
         Msg.Inform(this, Resources.InvalidInput, MsgSeverity.Warn);
         throw new OperationCanceledException();
@@ -237,7 +251,7 @@ internal partial class MainForm : Form
                 }
 
                 // Ask for passphrase to unlock secret key if we were unable to save without it
-                FeedEditing.Passphrase = InputBox.Show(this, Text, string.Format(Resources.AskForPassphrase, FeedEditing.SignedFeed.SecretKey), password: true);
+                FeedEditing.Passphrase = InputBox.Show(this, Title, string.Format(Resources.AskForPassphrase, FeedEditing.SignedFeed.SecretKey), password: true);
                 if (FeedEditing.Passphrase == null) throw new OperationCanceledException();
             }
             #region Error handling
@@ -253,14 +267,16 @@ internal partial class MainForm : Form
 
     private void AskForChangeSave()
     {
-        if (!feedStructureEditor.TryCommitPendingChanges() || (FeedEditing?.UnsavedChanges ?? false))
+        if (!_feedStructureEditor.TryCommitPendingChanges() || (FeedEditing?.UnsavedChanges ?? false))
         {
-            switch (Msg.YesNoCancel(this, Resources.SaveQuestion, MsgSeverity.Warn, Resources.SaveChanges, Resources.DiscardChanges))
+            switch (Msg.YesNoCancel(this, Resources.SaveQuestion, MsgSeverity.Warn))
             {
                 case DialogResult.Yes:
                     SaveFeed();
                     break;
-                case DialogResult.Cancel:
+                case DialogResult.No:
+                    break;
+                default:
                     throw new OperationCanceledException();
             }
         }
@@ -268,54 +284,33 @@ internal partial class MainForm : Form
     #endregion
 
     #region Keys
+    /// <summary>Suppresses <see cref="OnKeySelected"/> while <see cref="_dropDownKeys"/> is filled programmatically.</summary>
+    private bool _listingKeys;
+
     private void ListKeys()
     {
-        comboBoxKeys.Items.Clear();
-        comboBoxKeys.Items.Add("");
-        comboBoxKeys.Items.AddRange(_openPgp.ListSecretKeys().Cast<object>().ToArray());
-        comboBoxKeys.Items.Add(NewKeyAction.Instance);
-
-        if (FeedEditing != null) comboBoxKeys.SelectedItem = FeedEditing.SignedFeed.SecretKey;
-    }
-
-    private void comboBoxKeys_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        if (comboBoxKeys.SelectedItem == NewKeyAction.Instance) NewKey();
-        else if (FeedEditing != null) FeedEditing.SignedFeed.SecretKey = comboBoxKeys.SelectedItem as OpenPgpSecretKey;
-    }
-
-    private void NewKey()
-    {
-        Process process;
+        _listingKeys = true;
         try
         {
-            process = GnuPG.GenerateKey();
+            _dropDownKeys.DataStore = [
+                "",
+                .._openPgp.ListSecretKeys(),
+                NewKeyAction.Instance
+            ];
+            _dropDownKeys.SelectedValue = (object?)FeedEditing?.SignedFeed.SecretKey ?? "";
         }
-        #region Error handling
-        catch (IOException ex)
+        finally
         {
-            Log.Error("Failed to generate GnuPG key", ex);
-            Msg.Inform(this, ex.GetMessageWithInner(), MsgSeverity.Error);
-            return;
+            _listingKeys = false;
         }
-        #endregion
+    }
 
-        ThreadUtils.StartBackground(() =>
-        {
-            process.WaitForExit();
+    private void OnKeySelected()
+    {
+        if (_listingKeys) return;
 
-            // Update key list when done
-            try
-            {
-                this.Invoke(ListKeys);
-            }
-            #region Sanity checks
-            catch (InvalidOperationException)
-            {
-                // Ignore if window has been dispoed
-            }
-            #endregion
-        }, name: "WaitForOpenPgp");
+        if (_dropDownKeys.SelectedValue == NewKeyAction.Instance) KeyGenerator.Launch(this, ListKeys);
+        else if (FeedEditing != null) FeedEditing.SignedFeed.SecretKey = _dropDownKeys.SelectedValue as OpenPgpSecretKey;
     }
 
     private class NewKeyAction
@@ -323,7 +318,7 @@ internal partial class MainForm : Form
         private NewKeyAction()
         {}
 
-        public static readonly NewKeyAction Instance = new NewKeyAction();
+        public static readonly NewKeyAction Instance = new();
 
         public override string ToString() => Resources.NewKey;
     }
