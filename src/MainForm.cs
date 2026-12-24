@@ -197,7 +197,7 @@ internal partial class MainForm : Form
         if (!path.EndsWith(".xml.template")
          && !FeedEditing.IsValid(out string problem)
          && !Msg.YesNo(this, problem + Environment.NewLine + Resources.SaveAnyway, MsgSeverity.Warn))
-            return;
+            throw new OperationCanceledException();
 
         while (true)
         {
