@@ -108,9 +108,13 @@ public abstract class RetrievalMethodEditor<T> : NodeEditorBase<T>, ITargetConta
 
         finally
         {
+            // The collected changes have already been applied, so make them undoable even after an error or cancellation
             var command = commandCollector.BuildComposite();
-            if (CommandExecutor == null) command.Execute();
-            else CommandExecutor.Execute(command);
+            if (command is not PreExecutedCompositeCommand {Commands.Count: 0})
+            {
+                if (CommandExecutor == null) command.Execute();
+                else CommandExecutor.Execute(command);
+            }
         }
 
         _labelUpdateHint.Visible = false;

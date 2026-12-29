@@ -28,22 +28,27 @@ internal partial class MainForm : Form
 
             if (_feedEditing != null)
             {
-                _feedEditing.UndoEnabledChanged += OnFeedChange;
-                _feedEditing.RedoEnabledChanged += OnFeedChange;
+                _feedEditing.UndoEnabledChanged += UpdateUndoButtons;
+                _feedEditing.RedoEnabledChanged += UpdateUndoButtons;
+                _feedEditing.TargetUpdated += _ => ResolveInternalReferences(); // Raised after SignedFeed has been updated, unlike UndoEnabledChanged
 
                 feedStructureEditor.Open(_feedEditing);
-                OnFeedChange();
+                UpdateUndoButtons();
+                ResolveInternalReferences();
             }
 
             ListKeys();
         }
     }
 
-    private void OnFeedChange()
+    private void UpdateUndoButtons()
     {
         menuUndo.Enabled = buttonUndo.Enabled = _feedEditing?.UndoEnabled ?? false;
         menuRedo.Enabled = buttonRedo.Enabled = _feedEditing?.RedoEnabled ?? false;
+    }
 
+    private void ResolveInternalReferences()
+    {
         try
         {
             _feedEditing?.SignedFeed.Feed.ResolveInternalReferences();
@@ -78,6 +83,7 @@ internal partial class MainForm : Form
         try
         {
             AskForChangeSave();
+            e.Cancel = false; // Invalid input was discarded and therefore should not prevent closing
         }
         catch (OperationCanceledException)
         {
@@ -177,12 +183,16 @@ internal partial class MainForm : Form
 
     private void SaveFeed()
     {
+        CommitPendingChanges();
+
         if (string.IsNullOrEmpty(FeedEditing?.Path)) SaveFeedAs();
         else SaveFeed(FeedEditing.Path);
     }
 
     private void SaveFeedAs()
     {
+        CommitPendingChanges();
+
         using var saveFileDialog = new SaveFileDialog {Filter = Resources.FileDialogFilter};
         if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
             SaveFeed(saveFileDialog.FileName);
@@ -190,12 +200,21 @@ internal partial class MainForm : Form
             throw new OperationCanceledException();
     }
 
+    /// <summary>
+    /// Applies input from controls that still have the focus. Informs the user if there is invalid input.
+    /// </summary>
+    /// <exception cref="OperationCanceledException">There is invalid input that cannot be applied.</exception>
+    private void CommitPendingChanges()
+    {
+        if (feedStructureEditor.TryCommitPendingChanges()) return;
+
+        Msg.Inform(this, Resources.InvalidInput, MsgSeverity.Warn);
+        throw new OperationCanceledException();
+    }
+
     private void SaveFeed(string path)
     {
         Debug.Assert(FeedEditing != null);
-
-        if (!feedStructureEditor.TryCommitPendingChanges())
-            throw new OperationCanceledException();
 
         if (!path.EndsWith(".xml.template")
          && !FeedEditing.IsValid(out string problem)
@@ -234,10 +253,7 @@ internal partial class MainForm : Form
 
     private void AskForChangeSave()
     {
-        if (!feedStructureEditor.TryCommitPendingChanges())
-            throw new OperationCanceledException();
-
-        if (FeedEditing?.UnsavedChanges ?? false)
+        if (!feedStructureEditor.TryCommitPendingChanges() || (FeedEditing?.UnsavedChanges ?? false))
         {
             switch (Msg.YesNoCancel(this, Resources.SaveQuestion, MsgSeverity.Warn, Resources.SaveChanges, Resources.DiscardChanges))
             {
