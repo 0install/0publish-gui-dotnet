@@ -194,6 +194,9 @@ internal partial class MainForm : Form
     {
         Debug.Assert(FeedEditing != null);
 
+        if (!feedStructureEditor.TryCommitPendingChanges())
+            throw new OperationCanceledException();
+
         if (!path.EndsWith(".xml.template")
          && !FeedEditing.IsValid(out string problem)
          && !Msg.YesNo(this, problem + Environment.NewLine + Resources.SaveAnyway, MsgSeverity.Warn))
@@ -231,6 +234,9 @@ internal partial class MainForm : Form
 
     private void AskForChangeSave()
     {
+        if (!feedStructureEditor.TryCommitPendingChanges())
+            throw new OperationCanceledException();
+
         if (FeedEditing?.UnsavedChanges ?? false)
         {
             switch (Msg.YesNoCancel(this, Resources.SaveQuestion, MsgSeverity.Warn, Resources.SaveChanges, Resources.DiscardChanges))
